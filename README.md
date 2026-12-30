@@ -136,9 +136,15 @@ func main() {
 		log.Fatal(err)
 	}
 
-	fmt.Printf("Balance: %d SUN\n", account.Balance)
+	fmt.Printf("Balance: %d sun\n", account.Balance)
 }
 ```
+
+A successful lookup with `account.Balance == 0` is different from
+`client.ErrAccountNotFound`. To compare the result in a [TRON mainnet explorer](https://tron.chain.love/toolbox/explorers)
+listed on Chain.Love, search for the same `T...` address and check its TRX
+balance, not its token holdings. The example prints sun (1 TRX = 1,000,000 sun),
+not the SUN token.
 
 ## Documentation
 
